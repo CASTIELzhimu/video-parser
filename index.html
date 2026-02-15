@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频解析 + GitHub工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input, select, button {
+            padding: 12px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .result {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 视频解析 + 🐱 GitHub工具</h1>
+        
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('youtube')">YouTube解析</button>
+            <button class="tab-btn" onclick="switchTab('bilibili')">B站解析</button>
+            <button class="tab-btn" onclick="switchTab('github')">GitHub仓库</button>
+        </div>
+        
+        <!-- YouTube 解析 -->
+        <div id="youtube-tab" class="tab-content active">
+            <h2>🎬 YouTube 视频解析</h2>
+            <div class="input-group">
+                <input type="text" id="youtube-url" 
+                       placeholder="请输入YouTube链接，例如：https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+            </div>
+            <button onclick="parseYouTube()">解析视频</button>
+            <div id="youtube-result" class="result"></div>
+        </div>
+        
+        <!-- B站 解析 -->
+        <div id="bilibili-tab" class="tab-content">
+            <h2>📺 Bilibili 视频解析</h2>
+            <div class="input-group">
+                <input type="text" id="bilibili-url" 
+                       placeholder="请输入B站链接，例如：https://www.bilibili.com/video/BV1uv411q7Mv">
+            </div>
+            <button onclick="parseBilibili()">解析视频</button>
+            <div id="bilibili-result" class="result"></div>
+        </div>
+        
+        <!-- GitHub -->
+        <div id="github-tab" class="tab-content">
+            <h2>🐱 GitHub 仓库获取</h2>
+            <div class="input-group">
+                <input type="text" id="github-username" 
+                       placeholder="请输入GitHub用户名，例如：octocat">
+                <select id="github-sort">
+                    <option value="updated">更新时间</option>
+                    <option value="stars">收藏数</option>
+                </select>
+            </div>
+            <button onclick="fetchGitHubRepos()">获取仓库</button>
+            <div id="github-result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // 标签切换功能
+        function switchTab(tabName) {
+            // 移除所有按钮的active类
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // 激活当前标签
+            document.querySelector(`.tab-btn[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
